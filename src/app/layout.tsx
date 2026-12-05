@@ -1,6 +1,5 @@
 import type { Metadata } from 'next'
-import { Syne, JetBrains_Mono, Oxanium } from 'next/font/google'
-import { ThemeProvider } from 'next-themes'
+import { Syne, JetBrains_Mono, Oxanium, Inter } from 'next/font/google'
 import { LangProvider } from '@/context/LangContext'
 import Navbar from '@/components/Navbar'
 import './globals.css'
@@ -17,6 +16,13 @@ const oxanium = Oxanium({
   weight: ['400', '500', '600', '700', '800'],
 })
 
+// Inter: legível para números e destaques (Syne fica estranha nesses pesos)
+const inter = Inter({
+  subsets: ['latin'],
+  variable: '--font-sans',
+  weight: ['500', '600', '700'],
+})
+
 const jetbrains = JetBrains_Mono({
   subsets: ['latin'],
   variable: '--font-mono',
@@ -31,13 +37,12 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="pt-BR" data-scroll-behavior="smooth" suppressHydrationWarning>
-      <body className={`${syne.variable} ${jetbrains.variable} ${oxanium.variable}`}>
-        <ThemeProvider attribute="data-theme" defaultTheme="dark" enableSystem={false}>
-          <LangProvider>
-            <Navbar />
-            {children}
-          </LangProvider>
-        </ThemeProvider>
+      {/* suppressHydrationWarning: extensions (e.g. ColorZilla) add attributes to <body> before React loads */}
+      <body className={`${syne.variable} ${jetbrains.variable} ${oxanium.variable} ${inter.variable}`} suppressHydrationWarning>
+        <LangProvider>
+          <Navbar />
+          {children}
+        </LangProvider>
       </body>
     </html>
   )
